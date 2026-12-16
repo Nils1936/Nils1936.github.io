@@ -273,6 +273,19 @@ a.member-link[href*="roblox.com"]::after{content:none}
 .people.roblox-accounts .handle-btn{margin-top:auto;align-self:flex-start}
 @media(max-width:1024px) and (min-width:641px){.people.roblox-accounts .role{height:2.7em;min-height:2.7em;white-space:normal}.people.roblox-accounts .acc-long{font-size:.92rem}}
 @media(max-width:640px){.people.roblox-accounts .role{height:3.9em;min-height:3.9em;white-space:normal}.people.roblox-accounts .acc-short{font-size:min(.79rem,3.05vw);line-height:1.45}.people.roblox-accounts .handle-btn{align-self:stretch;justify-content:center}}
+/* Juegos expandidos: tarjetas en blanco y negro, año y estado */
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:20px 0 18px}
+.game-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:118px}
+.game-card.is-inactive{background:var(--bg2)}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.game-year{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.08em;color:var(--muted)}
+.game-status{flex:none;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 13px;white-space:nowrap}
+.game-card.is-active .game-status{background:#fff;color:#000;border:1px solid #fff}
+.game-card.is-inactive .game-status{background:transparent;color:#9a9a9a;border:1px solid #4a4a4a}
+.game-card h4{font-size:1.45rem;letter-spacing:.04em;line-height:1.15;margin-top:auto;overflow-wrap:anywhere}
+.game-card.is-inactive h4{color:#b5b5b5}
+.games-soon{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:.04em;margin:0}
+.games-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-bottom:26px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -553,6 +566,20 @@ a.member-link[href*="roblox.com"]::after{content:none}
 </div>
 
 <h3 class="sub" data-t="scGames">Juegos expandidos</h3>
+<p class="sub-note" data-t="gamesIntro">En algunos juegos tienen un modo de alianzas o clanes y dependiendo de esos juegos los pasos al entrar a los clanes son diferentes.</p>
+<div class="games-grid">
+<article class="game-card is-active"><div class="game-top"><span class="game-year">2023</span><span class="game-status" data-t="gameActive">Activo</span></div><h4>HALO 5 GUARDIANS</h4></article>
+<article class="game-card is-active"><div class="game-top"><span class="game-year">2024</span><span class="game-status" data-t="gameActive">Activo</span></div><h4>HALO THE MASTER CHIEF COLLECTION</h4></article>
+<article class="game-card is-inactive"><div class="game-top"><span class="game-year">2023</span><span class="game-status" data-t="gameInactive">Inactivo</span></div><h4>REC ROOM</h4></article>
+<article class="game-card is-active"><div class="game-top"><span class="game-year">2024</span><span class="game-status" data-t="gameActive">Activo</span></div><h4>TITANFALL 2</h4></article>
+<article class="game-card is-active"><div class="game-top"><span class="game-year">2024</span><span class="game-status" data-t="gameActive">Activo</span></div><h4>ROBLOX</h4></article>
+<article class="game-card is-inactive"><div class="game-top"><span class="game-year">2024</span><span class="game-status" data-t="gameInactive">Inactivo</span></div><h4>CLASH ROYALE</h4></article>
+<article class="game-card is-inactive"><div class="game-top"><span class="game-year">2024</span><span class="game-status" data-t="gameInactive">Inactivo</span></div><h4>CLASH OF CLANS</h4></article>
+</div>
+<div class="games-foot">
+<p class="games-soon" data-t="gamesSoon">Muy pronto más juegos</p>
+<a class="handle-btn" href="https://sites.google.com/view/savedclan/juegos-expandidos" target="_blank" rel="noopener"><span data-t="gamesOrigBtn">Ver la página original de juegos expandidos</span></a>
+</div>
 <div class="prose">
 <p data-t="games1">Saved Clan es, ante todo, un clan de&nbsp;<strong>Halo</strong>: Halo Infinite, Halo 5 y The Master Chief Collection son su casa. Pero un clan vive de su gente, y si un grupo de miembros quiere jugar en serio a otro título, el clan puede&nbsp;<strong>expandirse</strong>&nbsp;a ese juego.</p>
 <p data-t="games2">La condición es clara: la expansión necesita el apoyo de al menos el&nbsp;<strong>10&nbsp;% de los miembros</strong>. Con eso se evita tanto que una sola persona arrastre al clan a su juego favorito como que el clan se fragmente en mil títulos sin actividad. Cuando un juego se aprueba como expandido, se organizan sesiones en él con las mismas reglas y la misma organización que en Halo.</p>
@@ -906,6 +933,7 @@ w3t:"Third warning: expulsion",w3a:"At the third warning, <strong>expulsion from
 scGames:"Expanded games",
 games1:"Saved Clan is, above all, a&nbsp;<strong>Halo</strong>&nbsp;clan: Halo Infinite, Halo 5 and The Master Chief Collection are its home. But a clan lives off its people, and if a group of members wants to play another title seriously, the clan can&nbsp;<strong>expand</strong>&nbsp;to that game.",
 games2:"The condition is clear: expansion needs the backing of at least&nbsp;<strong>10% of the members</strong>. That prevents both one person dragging the clan into their favourite game and the clan fragmenting into a thousand inactive titles. When a game is approved as expanded, sessions are organised in it under the same rules and leadership as in Halo.",
+gamesIntro:"Some games have an alliance or clan mode, and depending on the game, the steps to join the clans are different.",gameActive:"Active",gameInactive:"Inactive",gamesSoon:"More games coming very soon",gamesOrigBtn:"See the original expanded-games page",
 tageTag:"Every 9 August",
 tage1:"The&nbsp;<strong>SavedTage</strong>&nbsp;is the compilation montage for each&nbsp;<strong>clan anniversary, on 9 August</strong>: the best moments of the year (plays, laughs and memorable matches) edited into a single video.",
 tage2:"There are already&nbsp;<strong>four editions</strong>, published on Nils's YouTube channel. It is, in practice, the clan's audiovisual memory: each edition sums up a year of Saved Clan.",
