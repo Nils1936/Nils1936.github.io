@@ -22,7 +22,7 @@ img{display:block;max-width:100%}
 .nav-in{display:flex;align-items:center;gap:14px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;flex:none;text-decoration:none;font-family:"Rajdhani",sans-serif;font-weight:700;letter-spacing:.05em;}
 .brand img{width:34px;height:34px;flex:none;border-radius:10px;object-fit:contain;background:#000}
-.brand-n{width:36px;height:36px;flex:none;border-radius:10px;background:#000;border:1px solid #555;color:#fff;display:grid;place-items:center;font-family:"Rajdhani","Archivo",sans-serif;font-weight:700;font-size:1.45rem;line-height:1}.brand .x{color:#8f8f8f}
+.brand-n{width:40px;height:40px;flex:none;border-radius:10px;background:#000;border:1.5px solid #9a9a9a;color:#fff;display:grid;place-items:center;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:1.55rem;line-height:1;box-shadow:0 0 0 1px #000}.brand .x{color:#8f8f8f}
 .nav-links{display:flex;gap:2px;margin-left:auto;flex-wrap:nowrap}
 .nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem;padding:9px 10px;white-space:nowrap;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
 .nav-links a:hover{color:var(--text);background:var(--panel2)}
@@ -34,7 +34,7 @@ img{display:block;max-width:100%}
 .menu-btn svg{width:20px;height:20px}
 .lang-btn{flex:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:7px 13px;font-weight:700;font-size:.88rem;cursor:pointer;min-height:40px;display:inline-flex;gap:7px;align-items:center;white-space:nowrap}
 .lang-btn:hover{border-color:#666}.lang-btn b{color:#fff}
-@media(max-width:1280px){.brand span{display:none}}
+@media(max-width:1280px){.nav .brand-text{display:none}.nav .brand-n{display:grid}}
 @media(max-width:1280px){section,#redes,#inicio{scroll-margin-top:76px}.nav-in{min-height:60px;gap:10px;flex-wrap:nowrap;position:relative}.brand{flex:none;padding:4px 0}.brand img{width:36px;height:36px}.menu-btn{display:grid;margin-left:auto}.lang-btn{padding:7px 11px;font-size:.85rem;min-height:40px}.nav-links{display:none;position:absolute;top:calc(100% + 1px);left:-20px;right:-20px;margin:0;padding:10px 14px 14px;flex-direction:column;flex-wrap:nowrap;gap:2px;background:#000;border-bottom:1px solid var(--line);max-height:calc(100dvh - 61px);overflow-y:auto}.nav-links.open{display:flex}.nav-links a{padding:11px 14px;font-size:1rem;min-height:46px;border-radius:12px}}
 .hero{position:relative;border-bottom:1px solid var(--line);background:linear-gradient(155deg,#161616 0%,var(--bg) 55%,#0d0d0d 100%)}
 .hero-in{position:relative;z-index:2;padding:78px 20px 0}
@@ -258,7 +258,7 @@ a.member-link[href*="roblox.com"]::after{content:none}
 </defs></svg>
 
 <nav class="nav" id="mainNav" aria-label="Secciones"><div class="wrap nav-in">
-<a class="brand" href="#inicio"><span class="brand-n" aria-hidden="true">N</span><span>SAVED <span class="x">×</span> IP <span class="x">×</span> PERTIGA <span class="x">×</span> SRC</span></a>
+<a class="brand" href="#inicio" aria-label="Inicio"><span class="brand-n" aria-hidden="true">N</span><span class="brand-text">SAVED <span class="x">×</span> IP <span class="x">×</span> PERTIGA <span class="x">×</span> SRC</span></a>
 <div class="nav-links" id="navLinks">
 <a href="#inicio" data-t="navHome" class="active">Inicio</a>
 <a href="#saved-clan">Saved Clan</a>
