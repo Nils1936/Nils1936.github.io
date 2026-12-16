@@ -250,22 +250,25 @@ a.member-link[href*="roblox.com"]::after{content:none}
 .people.roblox-accounts .handle-btn{align-self:stretch;justify-content:center;gap:6px;padding:8px 6px;font-size:min(.8rem,3vw);min-height:38px;margin-top:auto}
 .people.roblox-accounts a[href*="roblox.com"]::after{width:13px;height:13px}
 }
-/* Cuentas de Roblox: las 3 tarjetas igualadas (misma altura y filas alineadas) */
-.people.roblox-accounts{align-items:stretch}
-.people.roblox-accounts .person{height:100%;box-sizing:border-box}
-.people.roblox-accounts .role{display:block;line-height:1.35;min-height:2.7em}
-.people.roblox-accounts h4{line-height:1.2;min-height:1.2em;margin:6px 0 4px}
-.people.roblox-accounts .acc-long,.people.roblox-accounts .acc-short{flex:1}
-.people.roblox-accounts .handle-btn{margin-top:auto}
-@media(max-width:1024px) and (min-width:641px){.people.roblox-accounts .role{min-height:4.05em}}
-@supports(grid-template-rows:subgrid){
-.people.roblox-accounts{grid-template-rows:auto auto auto 1fr auto}
-.people.roblox-accounts .person{display:grid;grid-template-rows:subgrid;grid-row:span 5;justify-items:start}
-.people.roblox-accounts .role,.people.roblox-accounts h4{min-height:0}
-.people.roblox-accounts .acc-long,.people.roblox-accounts .acc-short{justify-self:stretch}
-.people.roblox-accounts .handle-btn{align-self:end}
-}
-@media(max-width:640px){.people.roblox-accounts .role{min-height:3.9em}.people.roblox-accounts .handle-btn{align-self:stretch;justify-self:stretch}}
+/* Cuentas de Roblox: las 3 tarjetas igualadas de verdad.
+   Sin subgrid: la fila del grid estira las 3 tarjetas a la misma altura,
+   cada tarjeta es flex en columna, la descripción ocupa el hueco sobrante
+   (flex:1) y el botón queda pegado abajo (margin-top:auto).
+   La etiqueta reserva siempre 2 líneas para que nombre y texto empiecen
+   a la misma altura aunque "Principal · Para jugar" quepa en una. */
+.people.roblox-accounts{align-items:stretch;grid-auto-rows:1fr}
+/* OJO: la 1ª tarjeta lleva la clase "lead", que también es el estilo del
+   texto del hero (.lead{margin:0 0 28px;font-size:clamp(1.05rem,2vw,1.22rem)}).
+   Ese margen la dejaba 28px más corta que las demás y con el texto más
+   grande: se anula aquí para las 3 tarjetas. */
+.people.roblox-accounts .person{display:flex;flex-direction:column;align-self:stretch;height:auto;box-sizing:border-box;margin:0;max-width:none;font-size:1rem;line-height:1.6;color:var(--text)}
+.people.roblox-accounts .avatar-img{flex:none}
+.people.roblox-accounts .role{display:block;line-height:1.35;height:2.7em;min-height:2.7em}
+.people.roblox-accounts h4{line-height:1.2;height:1.2em;min-height:1.2em;margin:6px 0 4px;white-space:nowrap}
+.people.roblox-accounts .acc-long,.people.roblox-accounts .acc-short{flex:1 1 auto;font-size:1rem;line-height:1.6}
+.people.roblox-accounts .handle-btn{margin-top:auto;align-self:flex-start}
+@media(max-width:860px) and (min-width:641px){.people.roblox-accounts .role{height:4.05em;min-height:4.05em}.people.roblox-accounts .acc-long{font-size:.92rem}}
+@media(max-width:640px){.people.roblox-accounts .role{height:3.9em;min-height:3.9em}.people.roblox-accounts .acc-short{font-size:min(.79rem,3.05vw);line-height:1.45}.people.roblox-accounts .handle-btn{align-self:stretch;justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
